@@ -30,3 +30,16 @@ Run `git checkout bigbluebutton` then `git merge master`
 Edit the file `debian/changelog` and ensure the current version number is correct. Append `bbb1` if it's not already present. The distribution should be the newest Ubuntu version we support, currently `bionic`.
 
 Commit the merge and updated changelog.
+
+Use `git push` to push the branch, and `gbp push` to push the upstream and pristine-tar branches.
+
+## Prepare a release for Ubuntu 18.04 (bionic)
+
+Checkout the `bionic` branch, and run `git merge bigbluebutton`.
+Edit the `debian/changelog` file to add `~ubuntu18.04` to the end of the version number, and commit the merge (resolving any other conflicts as appropriate)
+
+You can use `gbp buildpackage --git-pbuilder --git-dist=bionic` to do a test package build (this will create a lot of package files in the parent directory of the git repo!). You may need to run `git clean -dxf` to remove some generated files afterwards.
+
+To prepare the ppa upload, run `gbp buildpackage -d -S` in the git repository. You may need to run `git reset --hard ; git clean -dxf` to remove some generated files afterwards. It will generate a `source.changes` file in the parent directory.
+
+Change to the parent directory, then run `dput ppa:bigbluebutton/support ffmpeg_VVV_source.changes`
