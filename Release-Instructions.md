@@ -36,9 +36,20 @@ Use `git push` to push the branch, and `gbp push` to push the upstream and prist
 ## Prepare a release for Ubuntu 18.04 (bionic)
 
 Checkout the `bionic` branch, and run `git merge bigbluebutton`.
-Edit the `debian/changelog` file to add `~ubuntu18.04` to the end of the version number, and commit the merge (resolving any other conflicts as appropriate)
+Edit the `debian/changelog` file to add `~ubuntu18.04` to the end of the version number, and make sure the distribution field says `bionic`, and commit the merge (resolving any other conflicts as appropriate)
 
 You can use `gbp buildpackage --git-pbuilder --git-dist=bionic` to do a test package build (this will create a lot of package files in the parent directory of the git repo!). You may need to run `git clean -dxf` to remove some generated files afterwards.
+
+To prepare the ppa upload, run `gbp buildpackage -d -S` in the git repository. You may need to run `git reset --hard ; git clean -dxf` to remove some generated files afterwards. It will generate a `source.changes` file in the parent directory.
+
+Change to the parent directory, then run `dput ppa:bigbluebutton/support ffmpeg_VVV_source.changes`
+
+## Prepare a release for Ubuntu 16.04 (xenial)
+
+Checkout the `xenial` branch, and run `git merge bigbluebutton`.
+Edit the `debian/changelog` file to add `~ubuntu16.04` to the end of the version number, and make sure the distribution field says `xenial` and commit the merge (resolving any other conflicts as appropriate)
+
+You can use `gbp buildpackage --git-pbuilder --git-dist=xenial` to do a test package build (this will create a lot of package files in the parent directory of the git repo!). You may need to run `git clean -dxf` to remove some generated files afterwards.
 
 To prepare the ppa upload, run `gbp buildpackage -d -S` in the git repository. You may need to run `git reset --hard ; git clean -dxf` to remove some generated files afterwards. It will generate a `source.changes` file in the parent directory.
 
